@@ -4,3 +4,6 @@
 Operating Systems and internet-based applications are common sources of security breaches. Students will learn about the information security flaws in software systems, vulnerabilities inherent in common network services, ways to secure Internet servers and services, increasing security awareness in organizations. Students will also learn the methodologies and tools used to probe networks for vulnerabilities and propose solutions. Hands on activities will give the necessary background to assess security. Scenarios will provide opportunities to discuss security, ethics, and incident response. <br></br> 
 
 ## Table of contents:
+**Mod 1: Passive Recon**
+* [Mod 1 ‐ Passive Recon & Tool Usage](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-1-%E2%80%90-Passive-Recon-&-Tool-Usage)
+* [Mod 1 ‐ Rules of Engagement](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-1-%E2%80%90-Rules-of-Engagement)
