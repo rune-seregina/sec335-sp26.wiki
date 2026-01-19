@@ -36,7 +36,7 @@ This rule specifies that all penetration testing must be performed in a specific
 *A full network scan will not be performed. A targeted network scan will be completed and limited to the subnets and targeted hosts, so as to control and further minimize load on the network infrastructure. Configurations of the boundary/edged routers at the points of interface of these systems with the rest of the NASA network will be checked, however. [Third party) will refrain fi·om any denial-of-service attempts.*
 <br></br>
 
-	This rule prevents full network scans and DoS attempts in order to protect the network infrastructure. This rule may limit testers because they are not able to scan and gain information on the wider network, and only on the target subnet/hosts. This rule is in place to protect the A in CIA, which is availability, ensuring that the network stays up and running for those who need to access it.
+This rule prevents full network scans and DoS attempts in order to protect the network infrastructure. This rule may limit testers because they are not able to scan and gain information on the wider network, and only on the target subnet/hosts. This rule is in place to protect the A in CIA, which is availability, ensuring that the network stays up and running for those who need to access it.
 
 **Question 4: Optional**<br></br>
 **What is War Dialing?**
