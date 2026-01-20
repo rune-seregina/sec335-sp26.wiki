@@ -7,3 +7,8 @@ Operating Systems and internet-based applications are common sources of security
 **Mod 1: Passive Recon**
 * [Mod 1 ‐ Passive Recon & Tool Usage](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-1-%E2%80%90-Passive-Recon-&-Tool-Usage)
 * [Mod 1 ‐ Rules of Engagement](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-1-%E2%80%90-Rules-of-Engagement)
+
+<br></br>
+**Mod 2: Active Recon**
+* [Mod 2 ‐ Host Discovery](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-2-%E2%80%90-Host-Discovery)
+* [Mod 1 ‐ Port Scanning](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-2-%E2%80%90-Port-Scanning)
