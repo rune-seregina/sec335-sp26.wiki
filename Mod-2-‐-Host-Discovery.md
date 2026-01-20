@@ -1,3 +1,14 @@
+Table of Contents
+* Intro
+  * [Quick Kali + Git Connection Guide](#quick-kali--git-connection-guide)
+  * [Overview and Goals](#overview-and-goals)
+* Technical Content
+  * [Ping](#ping)
+  * [Fping](#fping)
+  * [Nmap](#nmap)
+* Conclusion
+  * [Troubleshooting](#troubleshooting)
+  * [Reflection](#reflection)
 #### Quick Kali + Git Connection Guide
 * `sudo su`
 * `ssh-keygen -t ed25519 -C "your.email@gmail.com"`
@@ -20,3 +31,15 @@
 * `git commit -m "message`
 * `git add .`
 * `git push`
+*** 
+#### Overview and Goals
+I am enumerating hosts in a target network (10.0.5.0/24) with beginning techniques and then upgrading to tools. <br></br>
+Tools to use:
+* ping
+* bash script for sweep ping/scans
+* fping
+* nmap
+* wireshark
+***
+#### Troubleshooting
+* nmap scanner - how to print just IPs?
