@@ -1,6 +1,7 @@
 Table of Contents:
 * Intro
   * [Overview and Goals](#overview-and-goals)
+  * [Nmap Guide](#nmap-guide)
 * Technical Content
   * Part 1
     * [TCP Handshake](#tcp-handshake)
@@ -111,8 +112,67 @@ done
   * `-Pn` tells Nmap to [skip ping test and simply scan every host provided](https://nmap.org/book/port-scanning-options.html)
   * therefore, only the TCP connection for our host is shown.
 ***
+#### Windows IP and RDP Setup
+* Turn on Windows host. No network device or IP, see [troubleshooting](#troubleshooting)
+  * Once this was fixed, IP address was 10.0.17.49/24
+* First interaction between Kali and Windows
+  * Determine your Windows 10 IP address
+    * <img width="393" height="96" alt="{F4787220-B046-4B3D-BE6F-FC4E4A00C7CF}" src="https://github.com/user-attachments/assets/93cc05a3-2cd0-4deb-ad90-95541a6caf47" />
+  * Ping Windows 10 from Kali (it should fail)
+    * <img width="559" height="120" alt="{C18AE749-7320-4CDF-8C6A-F20ACFFB9C0C}" src="https://github.com/user-attachments/assets/e2496c61-54a4-495d-a48f-d3f1ea8808c1" />
+  * Ping Kali from Windows 10 (it should work)
+    * <img width="350" height="61" alt="{2EBF6C0C-94F4-4682-9499-73960456A400}" src="https://github.com/user-attachments/assets/16420ad9-8f0a-45ed-8c58-9c562c489be8" />
+  * Use nmap and ARP to discover Windows host (see [Nmap from Kali](#nmap-from-kali))
+* Enable RDP on Windows
+  * Settings > System > Remote Desktop > Toggle On > Confirm
+* Install xfreerdp on kali
+  * sudo apt install [freerdp3-dev](https://www.kali.org/tools/freerdp3/)
+  * start a xfreerdp session on Windows
+    * `xfreerdp3 v:/10.0.17.49 u:/champuser`
+    * <img width="546" height="401" alt="{088CC613-4736-41E0-8CF5-A1DABDEC35C5}" src="https://github.com/user-attachments/assets/ad47dc54-0524-4b08-8fcf-fbe01ecb29a9" />
+***
+#### Nmap from Kali
+* Wireshark on eth0 (not wg0) using a capture filter for your windows host ip address. Nmap against tcp/9999
+  * <img width="682" height="307" alt="{70C520DD-DBBD-4813-947F-0FA925265502}" src="https://github.com/user-attachments/assets/a9450304-0c4f-4279-bc63-1a3ef93832ad" />
+    * (flushed to clear ARP cache because I forgot to screenshot the first time)
+* display your wireshark capture, there should be an ARP request (this is how the host was found, not ICMP!)
+  * <img width="687" height="74" alt="{877DCBC4-FECC-49C7-B456-1F7E3D385F96}" src="https://github.com/user-attachments/assets/d6ab17eb-b787-44b3-bb7a-6adf1b296818" />
+* POST-RDP ENABLE (port 3389):
+  * `sudo nmap 10.0.17.49 -p 3389`
+  * <img width="581" height="205" alt="{F323CC7E-3DCA-43FD-B4C6-FBAD6D99B231}" src="https://github.com/user-attachments/assets/4e462cba-231f-4d87-911e-dbf9b1653a4a" />
+    * state is now open
+***
+#### Nmap Version Detection
+* Add `-sV` flag
+  * `sudo nmap 10.0.17.49 -p 3389 -sV`
+  * [-sV](https://nmap.org/book/man-version-detection.html) is service and version detection
+  * <img width="684" height="194" alt="{A3CDA550-33F9-4A5D-906D-8D4CA5841AED}" src="https://github.com/user-attachments/assets/a5ae7272-75cc-4809-ad03-110d63a4c6ff" />
+* Replace `-sV` with `-A`
+  * `sudo nmap 10.0.17.49 -p 3389 -A`
+  * [-A](https://cyberkrafttraining.com/ultimate-nmap-cheat-sheet/?srsltid=AfmBOopNTEGQbnQbh4v8IezPIBpnTKtj-qNnt8XXE7KLVLadmKjaPQAn) is enable OS detection, version detection, script scanning, and trace route
+  * <img width="680" height="442" alt="{C8B26149-1390-465B-91FD-35F6C07BBF94}" src="https://github.com/user-attachments/assets/7683a125-dc80-4137-9ab0-4ec5662852ca" />
+    * read: "no OS matches for host"... not very accurate
+***
+#### Windows Open Ports
+* target TCP ports 1-6000 to find out what is open
+  * `sudo nmap 10.0.17.49 -p 1-6000`
+  * <img width="582" height="198" alt="{665CFE41-DE2E-479C-975C-44CE4592A5C9}" src="https://github.com/user-attachments/assets/ea7d6d3a-868b-417f-befb-f983ed331bfa" />
+* now let's open some more ports on Windows to retry the scan
+  * Settings > Sharing Settings > Network and Sharing Center > Advanced sharing settings > Turn on network discovery + Turn on automatic setup of netowrk connected devices + Turn on file and printer sharing
+* rescan ports 1-6000 and note 3 new exposed ports
+  * `sudo nmap 10.0.17.49 -p 1-6000`
+  * <img width="593" height="259" alt="{C1D572AC-9650-4687-9BE1-C5C555D91CD7}" src="https://github.com/user-attachments/assets/c37b9034-3006-46ce-a987-471d73406969" />
+* run a version scan against only the ports exposed above
+  * `sudo nmap 10.0.17.49 -sV -p 135,139,445,3389`
+  * <img width="673" height="236" alt="{8DB084A0-CB52-449F-950E-B17CA4E7C001}" src="https://github.com/user-attachments/assets/51a83e4a-2d01-4841-b5f2-4c156f80cf2e" />
+* increase the output by running OS detection, version detection, script scanning, and traceroute (aka `-A`)
+  * `sudo nmap -A -p 135,139,445,3389`
+  * <img width="683" height="434" alt="{F3575EFB-476D-4CF6-942A-CE72279619EF}" src="https://github.com/user-attachments/assets/5601369a-dd5a-4cd0-8d85-961bdcafb880" />
+    * much more information!
+***
 #### Troubleshooting
-I had no major troubleshooting in this lab. I could not get Nmap with sudo to show different results than with sudo, but I did some research into this topic to understand more.
+* I had no major troubleshooting in this lab. I could not get Nmap with sudo to show different results than with sudo, but I did some research into this topic to understand more.
+* Also, my Windows machine did not automatically have an IP when I started it, but this was an easy fix as there was no network adapter set so I added one within Proxmox and set it in the correct WAN.
 ***
 #### Reflection
 While I know that it is important, I find that parsing packets in Wireshark can be a bit boring when not speficially hunting for something. However, it was good insight into TCP as I did not know that it was used as a recon tool in this way.
