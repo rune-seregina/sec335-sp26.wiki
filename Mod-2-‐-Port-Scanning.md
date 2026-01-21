@@ -19,6 +19,28 @@ Table of Contents:
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
 ***
+#### Nmap Guide
+* Default scan: `sudo nmap XX.XX.XX.XX`
+* [Host Discovery](https://nmap.org/book/man-host-discovery.html)
+  * Recommended command for scanning one host OR network: 
+    * `sudo nmap -n -vv -sn XX.XX.XX.XX`
+    * `sudo nmap -n -vv -sn XX.XX.XX.XX/XX`
+    * Flags:
+      * `-n` means no DNS resolution
+      * `-vv` means double verbosity, increases amount of info provided in output
+      * `-sn` means no port scan, only for host discovery
+    * Output: 
+      * <img width="525" height="184" alt="{FC385287-C64C-443D-9467-89A7E4FCE325}" src="https://github.com/user-attachments/assets/fb4e3b94-735c-446d-8630-4b72dd11e508" />
+  * Other important flags:
+    * `-Pn` means no ping
+* [Port Scanning](https://nmap.org/book/man-port-scanning-techniques.html)
+  * Scanning one TCP port: `sudo nmap XX.XX.XX.XX -p XXXX`
+  * Scanning a range of TCP ports: `sudo nmap XX.XX.XX.XX -p X-XXXX`
+  * Scanning specific TCP ports: `sudo nmap XX.XX.XX.XX -p X,XX,XXX,XXXX`
+  * Other important flags:
+    * `-sV` means service and version detection
+    * `-A` means enable OS detection, version detection, script scanning, and trace route
+***
 #### Overview and Goals
 Now that I have a list of hosts on my target network (10.0.5.0/24), I want to practice the basics of port scanning as part of my active recon to learn more about them. I practice these techniques on various hosts on my target network and my Windows host (10.0.17.49) to learn what tools to use and what their outputs mean. I aim to utilize a variety of tools, including initiating TCP connections from the CLI/bash scripts using /dev/tcp/, and using nmap to gain information about specific ports.
 ***
