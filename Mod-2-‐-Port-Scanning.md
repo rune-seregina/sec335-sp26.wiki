@@ -37,6 +37,8 @@ Table of Contents:
   * Scanning one TCP port: `sudo nmap XX.XX.XX.XX -p XXXX`
   * Scanning a range of TCP ports: `sudo nmap XX.XX.XX.XX -p X-XXXX`
   * Scanning specific TCP ports: `sudo nmap XX.XX.XX.XX -p X,XX,XXX,XXXX`
+  * Output:
+    * <img width="593" height="259" alt="image" src="https://github.com/user-attachments/assets/e79e9870-dcea-4c1d-ad72-217b97eb4b4d" />
   * Other important flags:
     * `-sV` means service and version detection
     * `-A` means enable OS detection, version detection, script scanning, and trace route
