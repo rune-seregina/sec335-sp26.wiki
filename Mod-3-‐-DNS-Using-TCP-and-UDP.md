@@ -16,6 +16,7 @@ a
 ***
 #### Wireshark Captures
 * <img width="626" height="254" alt="image" src="https://github.com/user-attachments/assets/a6729712-f63e-44b6-a2ce-20b2b90e3dd2" />
+* <img width="1208" height="722" alt="image" src="https://github.com/user-attachments/assets/657d0138-dc65-4efd-8a12-6e25d7f917ca" />
 * <img width="936" height="778" alt="image" src="https://github.com/user-attachments/assets/ac1c8515-b5a3-4e40-a4e0-a948c30d84e4" />
 ***
 #### Troubleshooting
