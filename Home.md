@@ -12,3 +12,7 @@ Operating Systems and internet-based applications are common sources of security
 **Mod 2: Active Recon**
 * [Mod 2 ‐ Host Discovery](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-2-%E2%80%90-Host-Discovery)
 * [Mod 2 ‐ Port Scanning](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-2-%E2%80%90-Port-Scanning)
+
+<br></br>
+**Mod 3: DNS**
+* [Mod 3 - DNS Enumeration](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-DNS-Enumeration)
