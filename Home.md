@@ -16,3 +16,4 @@ Operating Systems and internet-based applications are common sources of security
 <br></br>
 **Mod 3: DNS**
 * [Mod 3 - DNS Enumeration](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-DNS-Enumeration)
+* [Mod 3 - PowerShell and DNS](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-PowerShell-and-DNS)
