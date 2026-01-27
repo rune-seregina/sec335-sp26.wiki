@@ -88,11 +88,19 @@ echo "dns resolution for $ip"
     * <img width="559" height="341" alt="image" src="https://github.com/user-attachments/assets/215ad43b-ecaa-4486-ba3f-d68297c4b876" />
 ***
 #### Using Nmap
-* <img width="699" height="229" alt="image" src="https://github.com/user-attachments/assets/86d6b2d1-0be7-4e08-90f8-e16ba629f8b0" />
-* <img width="810" height="61" alt="image" src="https://github.com/user-attachments/assets/cc5cf049-9cbe-46cc-b8af-b4cb96e78d4e" />
+* Nmap can also be used to find a DNS server. Here's how I did it:
+  * <img width="699" height="229" alt="image" src="https://github.com/user-attachments/assets/86d6b2d1-0be7-4e08-90f8-e16ba629f8b0" />
+    * my specified target was the entire 10.0.5.0/24 network
+    * `--open` only reports on "open" ports (skips error messaging)
+    * `-Pn` skips the ping test and simply scan all target hosts
+    * `-p 53` scans only port 53 on the target hosts (TCP port 53 by default)
+  * In the case that there were multiple servers, it could be helpful to save the IP addresses of DNS servers to a file. Here's how I did that with some parsing:
+  * <img width="810" height="61" alt="image" src="https://github.com/user-attachments/assets/cc5cf049-9cbe-46cc-b8af-b4cb96e78d4e" />
+    * `grep` with the flag `-oG` means to **o**nly retrieve exact matches using re**g**ex. In this case I saved any addresses that matched the `10.0.5.*` pattern (`*` means wildcard/anything), but I could use a more general IP address regex if I had a different network.
 * <img width="256" height="74" alt="image" src="https://github.com/user-attachments/assets/03ad24b8-8f0d-4187-8f57-a08ec4d3f869" />
 ***
 #### Reverse Lookup with Nmap
+* Now that I found my DNS server using Nmap, I can also do reverse lookup using Nmap while specifying a DNS server.
 * <img width="1275" height="319" alt="image" src="https://github.com/user-attachments/assets/67944381-5399-4631-abff-95247636dd2a" />
 #### Zone Transfer
 * <img width="449" height="93" alt="image" src="https://github.com/user-attachments/assets/4afcb24f-296c-4b05-b595-da619c0e3cc0" />
