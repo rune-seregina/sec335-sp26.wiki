@@ -1,7 +1,6 @@
 Table of Contents:
 * Intro
   * [Overview and Goals](#overview-and-goals)
-  * [Nmap Guide](#nmap-guide)
 * Technical Content
   * [DNS Enumeration Using Bash](#dns-enumeration-using-bash)
   * [DNS Reverse Lookup](#dns-reverse-lookup)
@@ -13,6 +12,7 @@ Table of Contents:
   * [Reflection](#reflection)
 ***
 #### Overview and Goals
+a
 ***
 #### DNS Enumeration
 * <img width="337" height="100" alt="image" src="https://github.com/user-attachments/assets/6c430426-9907-4079-a159-36e29db5ef55" />
