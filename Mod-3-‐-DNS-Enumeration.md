@@ -12,15 +12,80 @@ Table of Contents:
   * [Reflection](#reflection)
 ***
 #### Overview and Goals
-a
+The goal of this lab is to learn how to use DNS Enumeration as a tool for penetration testing. DNS enumeration is the process of mapping an organization's network infrastructure by identifying it's DNS server(s) and querying them to identify domain names and subdomains within the network. In this lab, I will practice DNS enumeration on the 10.0.5.0/24 target network using Bash and Nmap.
 ***
 #### DNS Enumeration
-* <img width="337" height="100" alt="image" src="https://github.com/user-attachments/assets/6c430426-9907-4079-a159-36e29db5ef55" />
+* [portscanner2.sh](https://github.com/rune-seregina/sec335-sp26/blob/main/mod3/portscanner2.sh)
+  * I revised my [port scanner script](https://github.com/rune-seregina/sec335-sp26/blob/main/mod2/portscanner.sh) from module 2 to take a user input of a single network and single port instead of a host and port file.
+```
+ip=$1
+port=$2
+
+# error checking
+if [[ ! $ip =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
+  printf "Please use the following syntax for network IP: 10.0.5" && \
+  exit 1
+fi
+
+if [[ ! $port =~ ^[+-]?[0-9]+$ ]]; then
+  printf "Please enter a number for the port." && \
+  exit 1
+fi
+```
+  * the error checking now uses regex to check that the (assumed /24) network address is in the format XX.XX.XX and that the port is a numerical number
+  * the script part is the same. The usage is as follows:
+    * <img width="337" height="100" alt="image" src="https://github.com/user-attachments/assets/6c430426-9907-4079-a159-36e29db5ef55" />
+
+      * **Our target DNS server is located at 10.0.5.20/24**
 ***
 #### DNS Reverse Lookup
-* <img width="485" height="149" alt="image" src="https://github.com/user-attachments/assets/446bfcf9-e615-4d8d-847f-462b4aa177f4" />
-* <img width="477" height="86" alt="image" src="https://github.com/user-attachments/assets/77c91ab1-db39-46ec-9f20-b8c4979d5e8e" />
-*<img width="559" height="341" alt="image" src="https://github.com/user-attachments/assets/215ad43b-ecaa-4486-ba3f-d68297c4b876" />
+* Next, I attempt a zone transfer using dig
+  * Zone Transfer: the process of replicating a DNS zone's data (domain names, IP addresses)
+  * dig (Linux): "Domain Information Groper", used to gather DNS information
+  * <img width="485" height="149" alt="image" src="https://github.com/user-attachments/assets/446bfcf9-e615-4d8d-847f-462b4aa177f4" />
+
+    * looks like 10.0.5.20 is a secured DNS server
+  * let's pivot to a reverse nslookup bash script that queries our target network's DNS server. Here's what that nslookup command looks like:
+  * <img width="477" height="86" alt="image" src="https://github.com/user-attachments/assets/77c91ab1-db39-46ec-9f20-b8c4979d5e8e" />
+
+  * Syntax:
+    * `nslookup [IP to look up] [Server IP]`
+* [dns-resolver.sh](https://github.com/rune-seregina/sec335-sp26/blob/main/mod3/dns-resolver.sh)
+```
+ip=$1
+server=$2
+
+# error checking
+if [[ ! $ip =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
+  printf "Please use the following syntax for network IP: 10.0.5" && \
+  exit 1
+fi
+
+if [[ ! $server =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}.[0-9]{1,3}$ ]]; then
+  printf "Please enter a valid IP address for the DNS server." && \
+  exit 1
+fi
+```
+  * takes two user inputs, `$ip` and `$server`
+  * uses regex to check that `$ip` is a valid /24 network address in the syntax XX.XX.XX and that `$server` is a valid IP address.
+```
+# run script
+echo "dns resolution for $ip"
+  for i in {1..254}; do
+    host="$ip.$i"
+    hostUp=$(nslookup $host $server | grep "=")
+
+    if [[ -n $hostUp ]]; then
+	echo $hostUp
+    fi
+  done
+```
+  * prints which network address the dns resolution is being performed for
+  * iterates over host address .1 - .254 in the host network in a nslookup scan querying the server
+  * saves successful results to `$hostUp` by grep-ing for an equal sign (successful attempts have "name = (hostname)"
+  * if `$hostUp` isn't empty for a certain IP, print the line including the reverse address and the hostname to the console.
+  * Output:
+    * <img width="559" height="341" alt="image" src="https://github.com/user-attachments/assets/215ad43b-ecaa-4486-ba3f-d68297c4b876" />
 ***
 #### Using Nmap
 * <img width="699" height="229" alt="image" src="https://github.com/user-attachments/assets/86d6b2d1-0be7-4e08-90f8-e16ba629f8b0" />
