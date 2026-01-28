@@ -90,24 +90,36 @@ echo "dns resolution for $ip"
 #### Using Nmap
 * Nmap can also be used to find a DNS server. Here's how I did it:
   * <img width="699" height="229" alt="image" src="https://github.com/user-attachments/assets/86d6b2d1-0be7-4e08-90f8-e16ba629f8b0" />
+
     * my specified target was the entire 10.0.5.0/24 network
     * `--open` only reports on "open" ports (skips error messaging)
     * `-Pn` skips the ping test and simply scan all target hosts
     * `-p 53` scans only port 53 on the target hosts (TCP port 53 by default)
   * In the case that there were multiple servers, it could be helpful to save the IP addresses of DNS servers to a file. Here's how I did that with some parsing:
   * <img width="810" height="61" alt="image" src="https://github.com/user-attachments/assets/cc5cf049-9cbe-46cc-b8af-b4cb96e78d4e" />
-    * `grep` with the flag `-oG` means to **o**nly retrieve exact matches using re**g**ex. In this case I saved any addresses that matched the `10.0.5.*` pattern (`*` means wildcard/anything), but I could use a more general IP address regex if I had a different network.
-* <img width="256" height="74" alt="image" src="https://github.com/user-attachments/assets/03ad24b8-8f0d-4187-8f57-a08ec4d3f869" />
+
+    * `grep` with the flag `-oG` means to **o**nly retrieve exact matches using re**g**ex. In this case I saved any addresses that matched the `10.0.5.*` pattern (`*` means wildcard/anything), but I could use a more general IP address regex if I had a different network. I save all of the grepped IP addresses to dns-servers2.txt.
+      * <img width="256" height="74" alt="image" src="https://github.com/user-attachments/assets/03ad24b8-8f0d-4187-8f57-a08ec4d3f869" />
 ***
 #### Reverse Lookup with Nmap
 * Now that I found my DNS server using Nmap, I can also do reverse lookup using Nmap while specifying a DNS server.
 * <img width="1275" height="319" alt="image" src="https://github.com/user-attachments/assets/67944381-5399-4631-abff-95247636dd2a" />
+***
 #### Zone Transfer
+* In case the DNS server wasn't secured, this is how a zone transfer might look and how to parse it
 * <img width="449" height="93" alt="image" src="https://github.com/user-attachments/assets/4afcb24f-296c-4b05-b595-da619c0e3cc0" />
+
+  * `@8.8.8.8` is the DNS server to query (google's DNS server)
+  * `+short` provides a short answer to the query
+  * `NS` looks up authoritative name servers for the specified domain
+  * `zonetransfer.me` is how we will perform the dnz zone transfer.
+  * the output is the authoritative nameservers 
 * <img width="593" height="54" alt="image" src="https://github.com/user-attachments/assets/fa31e717-2b67-42e7-876c-bb2c8bb86593" />
 * <img width="606" height="71" alt="image" src="https://github.com/user-attachments/assets/6bc4144d-2d24-4e4b-b915-76eed2a47fdd" />
-* <img width="948" height="754" alt="image" src="https://github.com/user-attachments/assets/56113d3a-a642-4fc1-942f-7885a3c46903" />
+
+  * for both authoritative name servers, use query to request all information (axfr) from the servers and save/append to zt.txt 
 * <img width="932" height="635" alt="image" src="https://github.com/user-attachments/assets/a16e475a-7823-4e8c-b983-1e19e4895bbc" />
+  * this is just some fancy file parsing. any hostname
 ***
 #### Troubleshooting
 a
