@@ -104,6 +104,13 @@ echo "dns resolution for $ip"
 #### Reverse Lookup with Nmap
 * Now that I found my DNS server using Nmap, I can also do reverse lookup using Nmap while specifying a DNS server.
 * <img width="1275" height="319" alt="image" src="https://github.com/user-attachments/assets/67944381-5399-4631-abff-95247636dd2a" />
+
+  * `-sL` lists targets (the entire 10.0.5.0/24 network in my case)
+  * `--dns-servers` specifies the DNS server(s) to query
+  * I use cut to separate the output into fields that had a space in between them, and display only the 5 and 6 fields (hostname and IP address)
+  * I cut the first and last lines of the file using sed (random Nmap output/summary information)
+  * I used grep to only get lines that started with a letter 
+  * grep uses color by default which made my color ugly so I used `--color=never`
 ***
 #### Zone Transfer
 * In case the DNS server wasn't secured, this is how a zone transfer might look and how to parse it
@@ -119,11 +126,14 @@ echo "dns resolution for $ip"
 
   * for both authoritative name servers, use query to request all information (axfr) from the servers and save/append to zt.txt 
 * <img width="932" height="635" alt="image" src="https://github.com/user-attachments/assets/a16e475a-7823-4e8c-b983-1e19e4895bbc" />
-  * this is just some fancy file parsing. any hostname
-***
+
+  * this is just some fancy file parsing. the first grep matches any hostname starting with a letter or number (any number of occurrences) followed by a period and then 2+ occurrences of any letter. This output is piped to:
+  * the next part matches any IP address by checking for a match of an integer 1-9 followed between 1-3 times and a dot (3 occurrences of this pattern in a row) plus another occurrence of a 103 digital integer (an IP address)
+  * now that the hostnames and IP addresses are matched, awk is used to print the the first and fifth field on the line with a comma to separate
+  * the next line ensures that only lines without a semicolon are printed (`-v` being invert match)
+  * the last part trims (deltes) the space characters
 #### Troubleshooting
-a
+I had no major troubleshooting during this lab, just some tweaking of my Regex/file parsing as I was doing it!
 ***
 #### Reflection
-a
-***
+I had a lot of fun in this lab as it was a lab where I got freedom to figure out how to get to an end product without specific instructions. I also learned a lot about how DNS enumeration is helpful for ethical hacking and the type of information it gives someone alongside some of the tools available.
