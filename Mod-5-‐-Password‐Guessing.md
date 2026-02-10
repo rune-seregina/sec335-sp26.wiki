@@ -4,6 +4,7 @@ Table of Contents:
 * Technical Content
   * [NSLookup](#nslookup)
   * [Creating Word Lists](#creating-word-lists)
+  * [Mangling the Wordlists](#mangling-the-wordlists)
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
@@ -48,3 +49,9 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
   * [frodo_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_trimmed.txt)
   * [pippin_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_trimmed.txt)
   * [samwise_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_trimmed.txt)
+***
+#### Mangling the Wordlists
+* [rsmangler](https://www.kali.org/tools/rsmangler/) - takes a wordlist and performs various manipulations such as adding leet speak, numbers, mixed case, special characters, etc.
+> [!IMPORTANT]
+Flags in rsmangle specifically turn OFF options, as options are on as default. Some of my screenshots may reflect my incorrect assumption that I was creating accurate wordlists of what I was trying to achieve, but all of my GitHub files under week 5 are updated.
+* <img width="715" height="48" alt="image" src="https://github.com/user-attachments/assets/7f64f3e0-9adf-4245-9b6c-49c6344cb629" />
