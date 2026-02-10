@@ -18,3 +18,11 @@ Operating Systems and internet-based applications are common sources of security
 * [Mod 3 - DNS Enumeration](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-DNS-Enumeration)
 * [Mod 3 - PowerShell and DNS](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-PowerShell-and-DNS)
 * [Mod 3 - DNS Using TCP and UDP](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-3-%E2%80%90-DNS-Using-TCP-and-UDP)
+
+<br></br>
+**Mod 4: Manual Vulnerability Detection**
+* [Mod 4 - Exploiting Cupcake](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-4-%E2%80%90-Exploiting-Cupcake)
+
+<br></br>
+**Mod 5: Password Guessing**
+* [Mod 5 - Password-Guessing](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-5-%E2%80%90-Password%E2%80%90Guessing)
