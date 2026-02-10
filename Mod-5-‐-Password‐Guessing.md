@@ -36,5 +36,15 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
 * From these wordlists, I want to keep only proper nouns (names of family or friends, places they grew up, etc.)
   * `cat frodo.txt | grep -oP '^[A-Z][a-z]*$' > frodo.txt`
     * <img width="635" height="570" alt="image" src="https://github.com/user-attachments/assets/4cfa9a63-34bf-4b19-b233-81690448bd23" />
-* Then, I take out any words I don't believe give me any insight into passwords (words such as "The"). I use nano for this and then save my compiled list of words to "(name)_trimmed.txt". I don't want too many words for each character, so I aimed to only save between 10-30 words.
+* Then, I take out any words I don't believe give me any insight into passwords (words such as "The"). I use nano for this. These full lists of cewl-ed words can be found here:
+  * [bilbo.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo.txt)
+  * [frodo.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo.txt)
+  * [pippin.txt](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/pippin/pippin.txt)
+  * [samwise](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/samwise/samwise.txt)
+* However, there are still many words in these lists that probably don't lead me any closer to their credentials (words like "Height" or words that came from scraping the page itself like "Bios". I condensed my lists further and named these lists of relevant words "(name)_trimmed.txt". I aimed to only have between 1-30 relevant words for each user.
   * <img width="446" height="175" alt="image" src="https://github.com/user-attachments/assets/963a414c-b50f-4539-b866-9a3e88e96862" />
+* The final trimmed word lists are accessible here:
+  * [bilbo_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_trimmed.txt)
+  * [frodo_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_trimmed.txt)
+  * [pippin_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_trimmed.txt)
+  * [samwise_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_trimmed.txt)
