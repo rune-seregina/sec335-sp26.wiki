@@ -53,5 +53,13 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
 #### Mangling the Wordlists
 * [rsmangler](https://www.kali.org/tools/rsmangler/) - takes a wordlist and performs various manipulations such as adding leet speak, numbers, mixed case, special characters, etc.
 > [!IMPORTANT]
-Flags in rsmangle specifically turn OFF options, as options are on as default. Some of my screenshots may reflect my incorrect assumption that I was creating accurate wordlists of what I was trying to achieve, but all of my GitHub files under week 5 are updated.
+Flags in rsmangler specifically turn OFF options, as options are on as default. Some of my screenshots may reflect my incorrect assumption that I was creating accurate wordlists of what I was trying to achieve, but all of my GitHub files under week 5 are updated.
 * <img width="715" height="48" alt="image" src="https://github.com/user-attachments/assets/7f64f3e0-9adf-4245-9b6c-49c6344cb629" />
+* An example process I used for mangling my files is as followed:
+  * `cp bilbo_trimmed.txt bilbo_trimmed1.txt`
+  * `nano bilbo_trimmed1.txt` and only leave the first 3-6 words depending on total wordlist length
+  * `cp bilbo_trimmed.txt bilbo_trimmed2.txt`
+  * `nano bilbo_trimmed2.txt` and only leave the next 3-6 words
+  * repeat until all words in the trimmed file are in one of the smaller trimmed files.
+> [!IMPORTANT]
+> Leave an empty line after each _trimmed file for rsmangler to work.
