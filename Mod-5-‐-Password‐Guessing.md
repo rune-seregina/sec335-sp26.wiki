@@ -46,7 +46,7 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
   * [frodo.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo.txt)
   * [pippin.txt](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/pippin/pippin.txt)
   * [samwise.txt](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/samwise/samwise.txt)
-* However, there are still many words in these lists that probably don't lead me any closer to their credentials (words like "Height" or words that came from scraping the page itself like "Bios". I condensed my lists further and named these lists of relevant words "(name)_trimmed.txt". I aimed to only have between 1-30 relevant words for each user.
+* However, there are still many words in these lists that probably don't lead me any closer to their credentials (words like "Height" or words that came from scraping the page itself like "Bios". I condensed my lists further and named these lists of relevant words "(name)_trimmed.txt". I aimed to only have between 10-30 relevant words for each user.
   * <img width="446" height="175" alt="image" src="https://github.com/user-attachments/assets/963a414c-b50f-4539-b866-9a3e88e96862" />
 * The final trimmed word lists are accessible here:
   * [bilbo_trimmed.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_trimmed.txt)
