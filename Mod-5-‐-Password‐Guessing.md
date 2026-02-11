@@ -6,7 +6,7 @@ Table of Contents:
   * [Creating Word Lists](#creating-word-lists)
   * [Mangling the Wordlists](#mangling-the-wordlists)
   * [Finding Logins](#finding-logins)
-  * [Cracking the http Password](#cracking-the-http-password)
+  * [Cracking the http Passwords](#cracking-the-http-password)
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
@@ -84,28 +84,28 @@ Flags in rsmangler specifically turn OFF options, as options are on as default. 
 * Here's an example file length after mangling.
   * <img width="405" height="156" alt="{80B35DE9-6FE7-44AF-8894-67FA7C955EEE}" src="https://github.com/user-attachments/assets/f0ef95e7-4d68-4304-abf4-1b74264151c2" />
 * I made sure to be THOROUGH in this step because I did not want to go back in previous steps to re-find words on the bios page, and then cross-reference them with things I tried. THAT BEING SAID. I got hints for **Frodo's http password** and **bilbo's ssh password** which have their own files I will talk about later on. I did not go back and change my general mangled files, so the newly made files with hints I created are instead called [frodo_b_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b_mangled.txt) and [bilbo_f_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_f_mangled.txt).
-* I also did screw up my rsmangler command by using the flags of mangles I wanted to use instead of those I wanted to turn off, so be warned that SOME files may include incomplete mangles but my main mangle files listed below should be fixed, complete lists.
+* I also did screw up my rsmangler command by using the flags of mangles I wanted to use instead of those I wanted to turn off, so be warned that SOME files may include incomplete mangles but my main mangle files listed below should be fixed, complete lists. Also note that since I retroactively fixed these files, some password cracking screenshots may be inaccurate as to which files the correct passwords are found in.
 * All mangled files:
   * Bilbo
     * [bilbo_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_mangled1.txt)
     * [bilbo_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_mangled2.txt)
   * Frodo
-    * [frodo_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled1.txt)
-    * [frodo_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled2.txt)
-    * [frodo_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled3.txt)
-    * [frodo_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled4.txt)
+    * [frodo_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_mangled1.txt)
+    * [frodo_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_mangled2.txt)
+    * [frodo_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_mangled3.txt)
+    * [frodo_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_mangled4.txt)
   * Pippin
-    * [pippin_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled1.txt)
-    * [pippin_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled2.txt)
-    * [pippin_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled3.txt)
-    * [pippin_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled4.txt)
-    * [pippin_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled5.txt)
+    * [pippin_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_mangled1.txt)
+    * [pippin_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_mangled2.txt)
+    * [pippin_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_mangled3.txt)
+    * [pippin_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_mangled4.txt)
+    * [pippin_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/pippin/pippin_mangled5.txt)
   * Samwise
-    * [samwise_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled1.txt)
-    * [samwise_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled2.txt)
-    * [samwise_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled3.txt)
-    * [samwise_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled4.txt)
-    * [samwise_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled5.txt)
+    * [samwise_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_mangled1.txt)
+    * [samwise_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_mangled2.txt)
+    * [samwise_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_mangled3.txt)
+    * [samwise_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_mangled4.txt)
+    * [samwise_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/samwise/samwise_mangled5.txt)
 ***
 #### Finding Logins
 * Which services are open on 10.0.5.21? I scanned for open tcp ports between 1-60000 with service version detection enabled.
@@ -121,4 +121,22 @@ Flags in rsmangler specifically turn OFF options, as options are on as default. 
   * As expected, this directory is password protected using http-post
 * Now we have 2 different logins to try to crack for each user, their ssh login and http-post login. For the sake of the activity, http admin usernames are first names/nicknames and ssh logins is first.last name (no nicknames).
 ***
-#### Cracking the http Password
+#### Cracking the http Passwords
+* I started with Bilbo because I had the shortest list of relevant words.
+* I used the password cracking tool [hydra](https://www.kali.org/tools/hydra/), which I had some experience using to crack an ssh password in [Exploiting Cupcake](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-4-%E2%80%90-Exploiting-Cupcake#building-a-password-list).
+  * `sudo hydra -l bilbo -P bilbo_mangled1.txt -t 4 http-post://10.0.5.21/admin`
+    * <img width="623" height="176" alt="{44F1AFE6-7997-4D7B-88A3-9C521CD1C049}" src="https://github.com/user-attachments/assets/7fd28e81-e83e-41ce-8720-7dd9f7a6a1fa" />
+    * No valid passwords :( let's try the rest of our mangles
+    * <img width="590" height="187" alt="{4A6A9622-4DDD-433E-9061-382A317A2605}" src="https://github.com/user-attachments/assets/94b603fb-7f90-4e86-a878-6880f35121ea" />
+* Hydra returns a valid password! Now I go to the website and try these credentials to verify that it worked.
+  * <img width="594" height="327" alt="{0B919529-43DA-4D3D-8A27-9C611FE42215}" src="https://github.com/user-attachments/assets/38b6f456-5496-4141-80e0-b2ad4f59aa2a" />
+* I used this same process to brute force Pippin and Samewise's password successfully.
+  * Pippin:
+    * <img width="596" height="202" alt="{3B208CEE-3681-4988-BEB4-ECB1B0476E7B}" src="https://github.com/user-attachments/assets/5b4e0d7d-9322-4c45-81d6-6caafbfa46b4" />
+    * <img width="538" height="239" alt="{1A96970A-0758-456E-AE8D-982AFB5D832E}" src="https://github.com/user-attachments/assets/40abeb51-58a3-4794-9766-79112d46a067" />
+  * Samwise:
+    * <img width="588" height="159" alt="{E5839E00-FD74-403A-BAE6-9981F02E65E9}" src="https://github.com/user-attachments/assets/50f4bffd-8dd7-4a06-a745-d5e6d83d920e" />
+    * <img width="593" height="308" alt="{BD629C74-EE48-462D-B574-99F65A97998D}" src="https://github.com/user-attachments/assets/5cd87023-69d8-46e4-a92b-08717d3e3d79" />
+* I had a bit more trouble with Frodo, as testing all of my mangled files did not return a valid password. What this meant for me is that I deleted the word off my cewl'ed list that included Frodo's password proper noun. I got a hint from the professor that the password proper noun started with a B, so I made a new trimmed file named [frodo_b.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b.txt). Since there were too many "b" words that I could not mangle them all on one file, I split this list into [frodo_b2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2.txt). I then mangled these two files to create [frodo_b_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b_mangled.txt) and [frodo_b2_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2_mangled.txt).
+  * <img width="595" height="201" alt="{AC98BCAB-5135-4F49-A667-4EBAC3B0991B}" src="https://github.com/user-attachments/assets/5700d4ed-01d8-49a6-8fa7-7fecd3eb88d6" />
+  * <img width="540" height="290" alt="{90C2C123-EDF2-4C15-B80C-EC34EC5F0A98}" src="https://github.com/user-attachments/assets/1182c179-3d47-4671-bda7-0582b1841159" />
