@@ -5,6 +5,8 @@ Table of Contents:
   * [NSLookup](#nslookup)
   * [Creating Word Lists](#creating-word-lists)
   * [Mangling the Wordlists](#mangling-the-wordlists)
+  * [Finding Logins](#finding-logins)
+  * [Cracking the http Password](#cracking-the-http-password)
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
@@ -63,3 +65,60 @@ Flags in rsmangler specifically turn OFF options, as options are on as default. 
   * repeat until all words in the trimmed file are in one of the smaller trimmed files.
 > [!IMPORTANT]
 > Leave an empty line after each _trimmed file for rsmangler to work.
+* This is the command I used to mangle each numbered trimmed file.
+  * `rsmangler --file bilbo_trimmed1.txt -m 9 -x 12 -r -s -e -i -a --output bilbo_mangled1.txt`
+  * Remember, since flags turn off rsmangler options, this command mangles my passwords with the following options enabled
+    * minimum word length of 9
+    * maximum word length of 12
+    * permutate words (change order of)
+    * double words
+    * leet and full leet words
+    * capitalize he word
+    * uppercase the word
+    * lowercase the word
+    * add common punctuation to the end of the word
+    * add all years from 1990 to current year at start and end
+    * add 01-09 to beginning and end of word, add 1-123 to beginning and end of word
+> [!NOTE]
+> If you get a warning about long mangling time, it's best to cancel the mangle and shorten the list. Sometimes the warning would pop up and the mangle would work in a few seconds as normal, but sometimes would go for an incredibly long time and I had to exit the terminal window to quit the process.
+* Here's an example file length after mangling.
+  * <img width="405" height="156" alt="{80B35DE9-6FE7-44AF-8894-67FA7C955EEE}" src="https://github.com/user-attachments/assets/f0ef95e7-4d68-4304-abf4-1b74264151c2" />
+* I made sure to be THOROUGH in this step because I did not want to go back in previous steps to re-find words on the bios page, and then cross-reference them with things I tried. THAT BEING SAID. I got hints for **Frodo's http password** and **bilbo's ssh password** which have their own files I will talk about later on. I did not go back and change my general mangled files, so the newly made files with hints I created are instead called [frodo_b_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b_mangled.txt) and [bilbo_f_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_f_mangled.txt).
+* I also did screw up my rsmangler command by using the flags of mangles I wanted to use instead of those I wanted to turn off, so be warned that SOME files may include incomplete mangles but my main mangle files listed below should be fixed, complete lists.
+* All mangled files:
+  * Bilbo
+    * [bilbo_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_mangled1.txt)
+    * [bilbo_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_mangled2.txt)
+  * Frodo
+    * [frodo_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled1.txt)
+    * [frodo_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled2.txt)
+    * [frodo_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled3.txt)
+    * [frodo_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/frodo_mangled4.txt)
+  * Pippin
+    * [pippin_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled1.txt)
+    * [pippin_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled2.txt)
+    * [pippin_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled3.txt)
+    * [pippin_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled4.txt)
+    * [pippin_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/pippin_mangled5.txt)
+  * Samwise
+    * [samwise_mangled1.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled1.txt)
+    * [samwise_mangled2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled2.txt)
+    * [samwise_mangled3.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled3.txt)
+    * [samwise_mangled4.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled4.txt)
+    * [samwise_mangled5.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/samwise_mangled5.txt)
+***
+#### Finding Logins
+* Which services are open on 10.0.5.21? I scanned for open tcp ports between 1-60000 with service version detection enabled.
+  * `sudo nmap 10.0.5.21 -p 1-60000 -Pn -sV --open`
+  * <img width="772" height="231" alt="{57F9D07D-C5E9-4949-99EE-41FA3B9D6A60}" src="https://github.com/user-attachments/assets/e0a2374a-b654-4038-bd10-e65c6ef4b481" />
+  * Open services:
+    * 22/tcp (ssh)
+    * 80/tcp (http)
+* [dirb](https://www.kali.org/tools/dirb/) is a web content scanner tool that looks for existing and hidden directories. I run this against my web server to find any suspicious directories. I turned off recursion.
+  * <img width="363" height="417" alt="{07EA9CEF-2232-4749-9471-D9458E8B2382}" src="https://github.com/user-attachments/assets/b7b3dfb7-0817-421b-a8b8-609f01bb53c0" />
+* http://10.0.5.21/admin ?! Sign me up let's get in
+  * <img width="621" height="358" alt="{3EDB6562-A9A0-4AEE-B81E-227FCBD93121}" src="https://github.com/user-attachments/assets/66a8ad7c-ec8b-4e10-897d-e12c5c60efb3" />
+  * As expected, this directory is password protected using http-post
+* Now we have 2 different logins to try to crack for each user, their ssh login and http-post login. For the sake of the activity, http admin usernames are first names/nicknames and ssh logins is first.last name (no nicknames).
+***
+#### Cracking the http Password
