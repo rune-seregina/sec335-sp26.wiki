@@ -6,7 +6,8 @@ Table of Contents:
   * [Creating Word Lists](#creating-word-lists)
   * [Mangling the Wordlists](#mangling-the-wordlists)
   * [Finding Logins](#finding-logins)
-  * [Cracking the http Passwords](#cracking-the-http-password)
+  * [Cracking the http Passwords](#cracking-the-http-passwords)
+  * [Cracking the ssh Passwords](##cracking-the-ssh-passwords)
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
@@ -43,7 +44,7 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
   * [bilbo.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo.txt)
   * [frodo.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo.txt)
   * [pippin.txt](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/pippin/pippin.txt)
-  * [samwise](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/samwise/samwise.txt)
+  * [samwise.txt](https://github.com/rune-seregina/sec335-sp26/tree/main/week5passwords/samwise/samwise.txt)
 * However, there are still many words in these lists that probably don't lead me any closer to their credentials (words like "Height" or words that came from scraping the page itself like "Bios". I condensed my lists further and named these lists of relevant words "(name)_trimmed.txt". I aimed to only have between 1-30 relevant words for each user.
   * <img width="446" height="175" alt="image" src="https://github.com/user-attachments/assets/963a414c-b50f-4539-b866-9a3e88e96862" />
 * The final trimmed word lists are accessible here:
@@ -137,6 +138,33 @@ Flags in rsmangler specifically turn OFF options, as options are on as default. 
   * Samwise:
     * <img width="588" height="159" alt="{E5839E00-FD74-403A-BAE6-9981F02E65E9}" src="https://github.com/user-attachments/assets/50f4bffd-8dd7-4a06-a745-d5e6d83d920e" />
     * <img width="593" height="308" alt="{BD629C74-EE48-462D-B574-99F65A97998D}" src="https://github.com/user-attachments/assets/5cd87023-69d8-46e4-a92b-08717d3e3d79" />
-* I had a bit more trouble with Frodo, as testing all of my mangled files did not return a valid password. What this meant for me is that I deleted the word off my cewl'ed list that included Frodo's password proper noun. I got a hint from the professor that the password proper noun started with a B, so I made a new trimmed file named [frodo_b.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b.txt). Since there were too many "b" words that I could not mangle them all on one file, I split this list into [frodo_b2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2.txt). I then mangled these two files to create [frodo_b_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b_mangled.txt) and [frodo_b2_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2_mangled.txt).
+* I had a bit more trouble with Frodo, as testing all of my mangled files did not return a valid password. What this meant for me is that I deleted the word off my cewl'ed list that included Frodo's password proper noun. I got a hint from the professor that the password proper noun started with a B, so I coped frodo.txt and made a new trimmed file named [frodo_b.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b.txt). Since there were too many "b" words that I could not mangle them all on one file, I split this list into [frodo_b2.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2.txt). I then mangled these two files to create [frodo_b_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b_mangled.txt) and [frodo_b2_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/frodo/frodo_b2_mangled.txt).
   * <img width="595" height="201" alt="{AC98BCAB-5135-4F49-A667-4EBAC3B0991B}" src="https://github.com/user-attachments/assets/5700d4ed-01d8-49a6-8fa7-7fecd3eb88d6" />
   * <img width="540" height="290" alt="{90C2C123-EDF2-4C15-B80C-EC34EC5F0A98}" src="https://github.com/user-attachments/assets/1182c179-3d47-4671-bda7-0582b1841159" />
+***
+#### Cracking the ssh Passwords
+* I had relative ease cracking HTTP passwords, but SSH passwords were much much worse.
+  * It takes much longer, because SSH connections have a cooldown after every 3 failed attempts
+  * This is also the point that I realized I screwed up my mangles, as I waited a very long time to test all my lists of passwords only to yield no results. It was a good lesson into brute force attacks though, because they are time consuming and often not rewarding.
+* Similar process to HTTP password cracking. Keep in mind that the username is a different format and that I am now using ssh and not http-post.
+* Example command:
+  * `sudo hydra -l first.last -P name_mangled#.txt 10.0.5.21 ssh`
+* I successfully cracked Frodo's, Samwise's, and Pippin's passwords using my mangled files.
+  * Frodo
+    * <img width="588" height="293" alt="{C97BD1A4-5B2C-41F4-84A2-63EEB046FDA5}" src="https://github.com/user-attachments/assets/510fac64-ea08-4851-96cf-2f0d98ac950b" />
+    * <img width="589" height="132" alt="{3BBD2409-AEE0-474D-8C28-A4289C6D4E6D}" src="https://github.com/user-attachments/assets/eb1fa1f4-6ae7-4849-9cb5-dd1bf47a0c6e" />
+  * Samwise
+    * <img width="570" height="156" alt="{34BF476B-121C-4BA6-879C-E95090EF6BBA}" src="https://github.com/user-attachments/assets/42cc285c-a5e6-4b42-a3b4-98aea4314b77" />
+  * Pippin
+    * <img width="513" height="253" alt="{8AF9F437-69F0-41DB-8561-EDB92C553A91}" src="https://github.com/user-attachments/assets/30b962e5-8ac9-435c-baf2-50c0176e96fa" />
+* I had a similar issue to my Frodo HTTP password where I must have deleted Bilbo's password proper noun from my cewl file. I got a hint that Bilbo's password started with an "F", so I copied bilbo.txt and made a new trimmed file called [bilbo_f.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_f.txt). I then mangled this new file into [bilbo_f_mangled.txt](https://github.com/rune-seregina/sec335-sp26/blob/main/week5passwords/bilbo/bilbo_f_mangled.txt).
+  * <img width="579" height="160" alt="{FFCC2A11-D9A9-417E-BFBD-9402AAA21AD4}" src="https://github.com/user-attachments/assets/41ba4abf-b55a-4894-9d26-bf3d27a2056b" />
+  * <img width="619" height="130" alt="{C332EA94-48D8-4284-BA0E-3B14CF724362}" src="https://github.com/user-attachments/assets/6b7bad73-39ae-4dd4-b386-e9ccb1c4e3a9" />
+***
+#### Troubleshooting
+As covered throughout the technical content, I had a couple hiccups.
+1. I did not read that rsmangler's flags turn OFF certain settings, and had to redo my mangled files to be complete. I found this out when none of my passwords were working for SSH passwords so I wasted a lot of time letting those hydra sessions run and I should have been more careful about reading the man page.
+2. I incorrectly deleted certain words from Frodo's and Bilbo's trimmed files that led to me not cracking their passwords. I took a few hints from the professor in order to successfully crack these passwords.
+***
+#### Reflection
+It felt soooo good to finally crack the passwords after a lot of effort. The HTTP passwords were fast which really shows how insecure HTTP is. SSH was much more frustrating as it took much longer especially accounting for some mistakes I made. Doing brute force password cracking also made me reflect on my own password habits and how to secure them.
