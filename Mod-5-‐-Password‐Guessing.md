@@ -111,7 +111,7 @@ Flags in rsmangler specifically turn OFF options, as options are on as default. 
 #### Finding Logins
 * Which services are open on 10.0.5.21? I scanned for open tcp ports between 1-60000 with service version detection enabled.
   * `sudo nmap 10.0.5.21 -p 1-60000 -Pn -sV --open`
-  * <img width="772" height="231" alt="{57F9D07D-C5E9-4949-99EE-41FA3B9D6A60}" src="https://github.com/user-attachments/assets/e0a2374a-b654-4038-bd10-e65c6ef4b481" />
+  * <img width="829" height="189" alt="{336D2FD7-99AA-477A-83BF-79A32F442189}" src="https://github.com/user-attachments/assets/6d4bd990-ea10-4d95-b4f6-96b32d6c9c62" />
   * Open services:
     * 22/tcp (ssh)
     * 80/tcp (http)
