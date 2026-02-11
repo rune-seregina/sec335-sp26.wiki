@@ -37,6 +37,7 @@ This week, I am expanding on last week's lab by continuing an informed guessing 
   * `cewl http://10.0.5.21/bios/frodo -w frodo.txt -d 2`
   * `cewl http://10.0.5.21/bios/pippin -w pippin.txt -d 2`
   * `cewl http://10.0.5.21/bios/bilbo -w bilbo.txt -d 2`
+  * `cewl http://10.0.5.21/bios/samwise -w samwise.txt -d 2`
 * From these wordlists, I want to keep only proper nouns (names of family or friends, places they grew up, etc.)
   * `cat frodo.txt | grep -oP '^[A-Z][a-z]*$' > frodo.txt`
     * <img width="635" height="570" alt="image" src="https://github.com/user-attachments/assets/4cfa9a63-34bf-4b19-b233-81690448bd23" />
