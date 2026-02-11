@@ -167,4 +167,5 @@ As covered throughout the technical content, I had a couple hiccups.
 2. I incorrectly deleted certain words from Frodo's and Bilbo's trimmed files that led to me not cracking their passwords. I took a few hints from the professor in order to successfully crack these passwords.
 ***
 #### Reflection
-It felt soooo good to finally crack the passwords after a lot of effort. The HTTP passwords were fast which really shows how insecure HTTP is. SSH was much more frustrating as it took much longer especially accounting for some mistakes I made. Doing brute force password cracking also made me reflect on my own password habits and how to secure them.
+It felt soooo good to finally crack the passwords after a lot of effort. The HTTP passwords were fast which really shows how insecure HTTP is. SSH was much more frustrating as it took much longer especially accounting for some mistakes I made. Doing brute force password cracking also made me reflect on my own password habits and how to secure them. Here's a fun picture that definitely didn't give my VM issues or make the whole process slower.
+* <img width="936" height="470" alt="{7BA50B3B-AFF2-461F-881A-D2708C954086}" src="https://github.com/user-attachments/assets/13884ca8-d4d9-4b30-8389-aeecf927f148" />
