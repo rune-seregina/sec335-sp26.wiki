@@ -2,8 +2,9 @@ Table of Contents:
 * Intro
   * [Overview and Goals](#overview-and-goals)
 * Technical Content
-  * [Dumping shadow and passwd]
+  * [Dumping shadow and passwd](#dumping-shadow-and-passwd)
   * [unshadow](#unshadow)
+  * [John the Ripper](#john-the-ripper)
 * Conclusion
   * [Troubleshooting](#troubleshooting)
   * [Reflection](#reflection)
@@ -34,3 +35,7 @@ After exhausting password-guessing tricks, I aim to derive more user passwords f
 * I saved the combined files to a file called unshadow.txt
   * <img width="590" height="72" alt="image" src="https://github.com/user-attachments/assets/ce74da72-4dd5-457a-bcf3-79cad951bb04" />
   * <img width="621" height="116" alt="image" src="https://github.com/user-attachments/assets/39bc7c34-0ee0-4fab-a615-114dc3049a3b" />
+***
+#### John the Ripper
+* [john](https://www.kali.org/tools/john/)- view man page by searching "john -h"
+  * specify a wordlist using `--wordlist=`
