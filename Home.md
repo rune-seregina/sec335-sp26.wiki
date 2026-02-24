@@ -26,3 +26,11 @@ Operating Systems and internet-based applications are common sources of security
 <br></br>
 **Mod 5: Password Guessing**
 * [Mod 5 - Password-Guessing](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-5-%E2%80%90-Password%E2%80%90Guessing)
+
+<br></br>
+**Mod 6: Password Cracking**
+* [Mod 6 - Password Cracking](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-6-%E2%80%90-Password-Cracking)
+
+<br></br>
+**Mod 7:  File Upload Vulnerabilities, WebShells, and Database**
+* [Mod 7 - Exploiting Pippin](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-7-%E2%80%90-Exploiting-Pippin)
