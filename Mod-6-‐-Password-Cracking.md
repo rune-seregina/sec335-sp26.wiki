@@ -52,15 +52,15 @@ After exhausting password-guessing tricks, I aim to derive more user passwords f
     * This took 1.5-2 hours.
     * the "ETA" shows the time of day the password crack is approximately going to be finished at.
     * the cracked salted passwords pop up as they are cracked
-  * <img width="625" height="83" alt="image" src="https://github.com/user-attachments/assets/1dfacf5e-ae31-46ad-bb5f-38b7632a563c" />
-  * <img width="617" height="96" alt="image" src="https://github.com/user-attachments/assets/0dd4068a-2d87-4ba0-bad2-55c5b8d20607" />
-  *<img width="626" height="59" alt="image" src="https://github.com/user-attachments/assets/2d6762c7-d909-469d-9a49-c6dd4a147cf6" />
+  * <img width="583" height="92" alt="{AF9D6A49-07D2-471C-98C2-0137467B95F2}" src="https://github.com/user-attachments/assets/e7a79ce2-6b00-44d5-a052-0651291762ab" />
+  * <img width="623" height="99" alt="{906B2457-684C-4AAF-AD59-0B70FF1C7675}" src="https://github.com/user-attachments/assets/e917908b-eb6b-4498-948a-bb8d5099f905" />
+  * <img width="587" height="56" alt="{73E81E74-CAA0-4838-8AAF-9DC3DC944CD0}" src="https://github.com/user-attachments/assets/8a8b3473-ce7c-436f-9ce6-2a0e24785068" />
 ***
 #### Reverse Engineering Salts
 * Now that I have obtained the passwords, I want to see if I can recreate the salted hashes by reverse engineering the results.
 * From python3, I import a sha512 encryption algorithm and run it against Boromir's cracked password.
-  * `python3 -c "from passlib.hash import sha512_crypt print(sha512_crypt.hash('(password),rounds=(rounds),salt='(salt)'))"
-  * <img width="622" height="70" alt="image" src="https://github.com/user-attachments/assets/eb9d7659-7cba-406e-ae16-590bd57a4989" />
+  * `python3 -c "from passlib.hash import sha512_crypt print(sha512_crypt.hash('(password),rounds=(rounds),salt='(salt)'))"`
+  * <img width="586" height="66" alt="{6B61085E-A3DC-4967-8573-7EB8BF2E04EC}" src="https://github.com/user-attachments/assets/dd546ce2-89ea-4bc0-9225-14719f4b19a5" />
 
 * I then compared this with my unshadow.txt file which contains the salted hash of boromir's password.
   * <img width="620" height="60" alt="image" src="https://github.com/user-attachments/assets/9cd3275e-96c2-4829-82db-e92f735a1f29" />
@@ -85,9 +85,9 @@ After exhausting password-guessing tricks, I aim to derive more user passwords f
 * This took also pretty long, a bit over two hours.
   * <img width="356" height="49" alt="image" src="https://github.com/user-attachments/assets/9f96f76e-1e8f-4daf-8913-887f7eb9f0fc" />
 * Here are the cracked hashes (listed at the end of the password contents)
-  * <img width="624" height="116" alt="image" src="https://github.com/user-attachments/assets/f4e0a9d1-48a2-4fd8-b2a4-e76a6b8f5578" />
+  * <img width="582" height="105" alt="{4A24C49C-2B1B-4C0A-A129-827566F57477}" src="https://github.com/user-attachments/assets/ed898aee-fbdd-485f-b593-60bc2082a19e" />
 * I also made a spreadsheet with all the cracked passwords to keep track of them. I highlighted any that I knew had more privileged access.
-  * <img width="623" height="195" alt="image" src="https://github.com/user-attachments/assets/1bf2aa24-e4ac-4587-ad72-30102e34ae85" />
+  * <img width="593" height="189" alt="{24A68B61-3DDB-47F1-AB5F-03B6F35C8C64}" src="https://github.com/user-attachments/assets/d8a90d6d-8dc4-4b82-97de-1c2a687a8de8" />
 ***
 #### Troubleshooting
 No real troubleshooting here, just a lot of waiting for the password cracking tools. I did get hasty and tried the "checkpoint" option of hashcat, which I didn't realize would stop my instance, and could not recover the checkpoint as I immediately started a new instance but I only lost 10 or so minutes because of that. I also had trouble reading some of the documentation for the password cracking tools as they are quite verbose/complex but I am sure I'll get the hang of them.
