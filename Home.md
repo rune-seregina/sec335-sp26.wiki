@@ -34,3 +34,8 @@ Operating Systems and internet-based applications are common sources of security
 <br></br>
 **Mod 7:  File Upload Vulnerabilities, WebShells, and Database**
 * [Mod 7 - Exploiting Pippin](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-7-%E2%80%90-Exploiting-Pippin)
+
+<br></br>
+**Mod 8: Reverse Shells**
+* [Mod 8 - Weevely](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-8-%E2%80%90-Weevely)
+* [Mod 8 - Reverse Shells](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-8-%E2%80%90-Reverse-Shells)
