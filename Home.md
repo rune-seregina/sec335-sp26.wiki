@@ -39,3 +39,8 @@ Operating Systems and internet-based applications are common sources of security
 **Mod 8: Reverse Shells**
 * [Mod 8 - Weevely](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-8-%E2%80%90-Weevely)
 * [Mod 8 - Reverse Shells](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-8-%E2%80%90-Reverse-Shells)
+
+<br></br>
+**Mod 9: SQL Injection**
+* [Mod 9 - SQLi Review](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-9-%E2%80%90--SQLi-Review)
+* [Mod 9 - Exploiting Gloin](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-9-%E2%80%90-Exploiting-Gloin)
