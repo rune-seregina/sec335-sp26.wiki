@@ -44,3 +44,8 @@ Operating Systems and internet-based applications are common sources of security
 **Mod 9: SQL Injection**
 * [Mod 9 - SQLi Review](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-9-%E2%80%90--SQLi-Review)
 * [Mod 9 - Exploiting Gloin](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-9-%E2%80%90-Exploiting-Gloin)
+
+<br></br>
+**Mod 10: Linux File Permission Errors**
+* [Mod 10 - Linux Permission Vulnerabilities](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-10-%E2%80%90-Linux-Permission-Vulnerabilities)
+* [Mod 10 - Exploiting Nancurinir](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-10-%E2%80%90-Exploiting-Nancurinir)
