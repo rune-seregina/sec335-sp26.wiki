@@ -49,3 +49,7 @@ Operating Systems and internet-based applications are common sources of security
 **Mod 10: Linux File Permission Errors**
 * [Mod 10 - Linux Permission Vulnerabilities](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-10-%E2%80%90-Linux-Permission-Vulnerabilities)
 * [Mod 10 - Exploiting Nancurinir](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-10-%E2%80%90-Exploiting-Nancurinir)
+
+<br></br>
+**Mod 11: MetaSploit**
+* [Mod 11 - The MetaSploit Framework](https://github.com/rune-seregina/sec335-sp26/wiki/Mod-11-%E2%80%90-The-Metasploit-Framework)
